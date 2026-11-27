@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -5,6 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.desarrollovitairos"
+
     compileSdk {
         version = release(37)
     }
@@ -26,10 +28,12 @@ android {
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
     }
@@ -37,23 +41,66 @@ android {
 
 dependencies {
 
+    // ==========================
+    // JETPACK COMPOSE
+    // ==========================
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+
+    // ==========================
+    // ANDROID Y LIFECYCLE
+    // ==========================
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    // ==========================
+    // NAVEGACION
+    // ==========================
+    implementation(libs.androidx.navigation.compose)
+
+    // ==========================
+    // WORKMANAGER
+    // ==========================
+    implementation("androidx.work:work-runtime-ktx:2.11.0")
+
+    // ==========================
+    // RETROFIT
+    // ==========================
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // ==========================
+    // GSON
+    // ==========================
+    implementation("com.google.code.gson:gson:2.11.0")
+
+    // ==========================
+    // OKHTTP
+    // ==========================
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // ==========================
+    // PRUEBAS UNITARIAS
+    // ==========================
     testImplementation(libs.junit)
+
+    // ==========================
+    // PRUEBAS ANDROID
+    // ==========================
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // ==========================
+    // HERRAMIENTAS DEBUG
+    // ==========================
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    // ---- Agregadas para la app Registro DUOC ----
-    implementation(libs.androidx.lifecycle.viewmodel.compose)   // viewModel() dentro de Compose
-    implementation(libs.androidx.navigation.compose)            // NavHost y NavController
-    implementation("androidx.work:work-runtime-ktx:2.11.0")
 }

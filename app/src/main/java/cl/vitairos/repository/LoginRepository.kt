@@ -1,29 +1,36 @@
+
 package cl.vitairos.repository
 
 import cl.vitairos.data.remote.RetrofitInstance
-import cl.vitairos.model.LoginUiState
+import cl.vitairos.model.Publicacion
+import retrofit2.HttpException
 
-// [14] REPOSITORIO: la única puerta de entrada a los datos para el ViewModel. Hoy habla con Retrofit;
-// si mañana la fuente cambiara (otra API, una caché local), el ViewModel no tendría que saberlo.
 class LoginRepository {
 
     private val api = RetrofitInstance.api
 
-    // [15] READ — lista completa.
-    suspend fun obtenerPublicaciones(): List<LoginUiState> = api.obtenerPublicaciones()
+    // READ - Obtener todas las publicaciones.
+    suspend fun obtenerPublicaciones(): List<Publicacion> =
+        api.obtenerPublicaciones()
 
-    // [16] READ — una publicación puntual (se usa al tocar una tarjeta para ver el detalle).
-    suspend fun obtenerDetalle(id: Int): LoginUiState = api.obtenerPublicacion(id)
+    // READ - Obtener una publicación por ID.
+    suspend fun obtenerDetalle(id: Int): Publicacion =
+        api.obtenerPublicacion(id)
 
-    // [17] CREATE.
-    suspend fun crear(publicacion: Publicacion): Publicacion = api.crearPublicacion(publicacion)
+    // CREATE - Crear una publicación.
+    suspend fun crear(publicacion: Publicacion): Publicacion =
+        api.crearPublicacion(publicacion)
 
-    // [18] UPDATE.
+    // UPDATE - Actualizar una publicación.
     suspend fun actualizar(publicacion: Publicacion): Publicacion =
         api.actualizarPublicacion(publicacion.id, publicacion)
 
-    // [19] DELETE.
+    // DELETE - Eliminar una publicación.
     suspend fun eliminar(id: Int) {
-        api.eliminarPublicacion(id)
+        val respuesta = api.eliminarPublicacion(id)
+
+        if (!respuesta.isSuccessful) {
+            throw HttpException(respuesta)
+        }
     }
 }
