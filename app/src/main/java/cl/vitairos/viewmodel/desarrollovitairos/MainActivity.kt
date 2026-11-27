@@ -1,6 +1,6 @@
 
 package cl.vitairos.viewmodel.desarrollovitairos
-
+import cl.vitairos.viewmodel.desarrollovitairos.ui.theme.RegistroDuocTheme
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,7 +16,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            MaterialTheme {
+            RegistroDuocTheme {
                 AppNavigation()
             }
         }
