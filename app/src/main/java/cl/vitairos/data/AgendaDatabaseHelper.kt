@@ -7,6 +7,11 @@ import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import cl.vitairos.model.HorasDisponibles
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+data class ResumenCita(val fecha: String, val hora: String)
 
 class AgendaDatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, "vitairos_agenda.db", null, 1) {
@@ -152,6 +157,18 @@ class AgendaDatabaseHelper(context: Context) :
         }
 
         return horas
+    }
+    fun proximaCita(correo: String, ahora: Date = Date()): ResumenCita? {
+        val fecha = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(ahora)
+        val hora = SimpleDateFormat("HH:mm", Locale.US).format(ahora)
+        return readableDatabase.query(
+            "citas", arrayOf("fecha", "hora"),
+            "paciente_correo = ? AND estado = ? AND (fecha > ? OR (fecha = ? AND hora >= ?))",
+            arrayOf(correo.trim().lowercase(), "CONFIRMADA", fecha, fecha, hora),
+            null, null, "fecha ASC, hora ASC", "1"
+        ).use { cursor ->
+            if (cursor.moveToFirst()) ResumenCita(cursor.getString(0), cursor.getString(1)) else null
+        }
     }
 
     fun reservarCita(
