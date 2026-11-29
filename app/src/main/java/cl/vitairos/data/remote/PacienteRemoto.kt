@@ -1,4 +1,6 @@
 package cl.vitairos.data.remote
+
+import com.example.desarrollovitairos.BuildConfig
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
@@ -18,7 +20,17 @@ interface CitasApi {
     @DELETE("citas/{id}") suspend fun eliminar(@Path("id") id: Long)
 }
 object GestionApi {
-    private fun retrofit(url: String) = Retrofit.Builder().baseUrl(url).addConverterFactory(GsonConverterFactory.create()).build()
-    val pacientes by lazy { retrofit(com.example.desarrollovitairos.BuildConfig.PACIENTES_URL).create(PacientesApi::class.java) }
-    val citas by lazy { retrofit(com.example.desarrollovitairos.BuildConfig.CITAS_URL).create(CitasApi::class.java) }
+    private fun retrofit(url: String): Retrofit =
+        Retrofit.Builder()
+            .baseUrl(url)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+    val pacientes: PacientesApi by lazy {
+        retrofit(BuildConfig.PACIENTES_URL).create(PacientesApi::class.java)
+    }
+
+    val citas: CitasApi by lazy {
+        retrofit(BuildConfig.CITAS_URL).create(CitasApi::class.java)
+    }
 }
