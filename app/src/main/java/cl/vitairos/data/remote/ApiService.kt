@@ -1,6 +1,7 @@
 package cl.vitairos.data.remote
 
 import cl.vitairos.model.Publicacion
+import cl.vitairos.model.PublicacionEntrada
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -10,9 +11,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-/** Endpoints del recurso /posts de JSONPlaceholder. */
 interface ApiService {
-
     @GET("posts")
     suspend fun obtenerPublicaciones(@Query("_limit") limite: Int = 20): List<Publicacion>
 
@@ -20,10 +19,13 @@ interface ApiService {
     suspend fun obtenerPublicacion(@Path("id") id: Int): Publicacion
 
     @POST("posts")
-    suspend fun crearPublicacion(@Body publicacion: Publicacion): Publicacion
+    suspend fun crearPublicacion(@Body entrada: PublicacionEntrada): Publicacion
 
     @PUT("posts/{id}")
-    suspend fun actualizarPublicacion(@Path("id") id: Int, @Body publicacion: Publicacion): Publicacion
+    suspend fun actualizarPublicacion(
+        @Path("id") id: Int,
+        @Body entrada: PublicacionEntrada
+    ): Publicacion
 
     @DELETE("posts/{id}")
     suspend fun eliminarPublicacion(@Path("id") id: Int): Response<Unit>

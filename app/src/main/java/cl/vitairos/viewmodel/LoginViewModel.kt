@@ -11,8 +11,10 @@ import kotlinx.coroutines.flow.update
 
 class LoginViewModel : ViewModel() {
     private val _estado = MutableStateFlow(LoginUiState())
-
     val estado: StateFlow<LoginUiState> = _estado.asStateFlow()
+
+    private val _correoActivo = MutableStateFlow<String?>(null)
+    val correoActivo: StateFlow<String?> = _correoActivo.asStateFlow()
 
     // Credenciales de prueba
     private val correoCorrecto = "admin@vitairos.cl"
@@ -22,10 +24,7 @@ class LoginViewModel : ViewModel() {
         _estado.update {
             it.copy(
                 correo = correo,
-                errores = it.errores.copy(
-                    correo = null,
-                    general = null
-                )
+                errores = it.errores.copy(correo = null, general = null)
             )
         }
     }
@@ -34,34 +33,23 @@ class LoginViewModel : ViewModel() {
         _estado.update {
             it.copy(
                 contrasena = contrasena,
-                errores = it.errores.copy(
-                    contrasena = null,
-                    general = null
-                )
+                errores = it.errores.copy(contrasena = null, general = null)
             )
         }
     }
 
     fun iniciarSesion(): Boolean {
         val actual = _estado.value
+        val correo = actual.correo.trim()
 
         val errorCorreo = when {
-            actual.correo.isBlank() ->
-                "Ingresa tu correo electrónico"
-
-            !android.util.Patterns.EMAIL_ADDRESS
-                .matcher(actual.correo.trim()).matches() ->
-                "Ingresa un correo válido"
-
+            correo.isBlank() -> "Ingresa tu correo electrónico"
+            !Patterns.EMAIL_ADDRESS.matcher(correo).matches() -> "Ingresa un correo válido"
             else -> null
         }
 
-        val errorContrasena = when {
-            actual.contrasena.isBlank() ->
-                "Ingresa tu contraseña"
-
-            else -> null
-        }
+        val errorContrasena =
+            if (actual.contrasena.isBlank()) "Ingresa tu contraseña" else null
 
         if (errorCorreo != null || errorContrasena != null) {
             _estado.update {
@@ -75,36 +63,27 @@ class LoginViewModel : ViewModel() {
             return false
         }
 
-        val accesoCorrecto =
-            actual.correo.trim().equals(
-                correoCorrecto,
-                ignoreCase = true
-            ) && actual.contrasena == contrasenaCorrecta
+        val accesoCorrecto = correo.equals(correoCorrecto, ignoreCase = true) &&
+                actual.contrasena == contrasenaCorrecta
 
         if (!accesoCorrecto) {
             _estado.update {
-                it.copy(
-                    errores = LoginErrores(
-                        general = "Correo o contraseña incorrectos"
-                    )
-                )
+                it.copy(errores = LoginErrores(general = "Correo o contraseña incorrectos"))
             }
             return false
         }
 
-        _estado.update {
-            it.copy(errores = LoginErrores())
-        }
-
+        _estado.update { it.copy(errores = LoginErrores()) }
+        _correoActivo.value = correo.lowercase()
         return true
     }
 
     fun cerrarSesion() {
-        _estado.value = LoginUiState()
+        _correoActivo.value = null
+        limpiarFormulario()
     }
 
     fun limpiarFormulario() {
         _estado.value = LoginUiState()
     }
-
 }

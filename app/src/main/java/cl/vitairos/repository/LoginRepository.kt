@@ -1,36 +1,30 @@
-
 package cl.vitairos.repository
 
 import cl.vitairos.data.remote.RetrofitInstance
 import cl.vitairos.model.Publicacion
-import retrofit2.HttpException
+import cl.vitairos.model.PublicacionEntrada
 
 class LoginRepository {
 
-    private val api = RetrofitInstance.api
+    private val publicaciones = PublicacionRepository(RetrofitInstance.externa)
 
-    // READ - Obtener todas las publicaciones.
     suspend fun obtenerPublicaciones(): List<Publicacion> =
-        api.obtenerPublicaciones()
+        publicaciones.listar()
 
-    // READ - Obtener una publicación por ID.
     suspend fun obtenerDetalle(id: Int): Publicacion =
-        api.obtenerPublicacion(id)
+        publicaciones.detalle(id)
 
-    // CREATE - Crear una publicación.
     suspend fun crear(publicacion: Publicacion): Publicacion =
-        api.crearPublicacion(publicacion)
+        publicaciones.crear(
+            PublicacionEntrada(publicacion.titulo, publicacion.cuerpo)
+        )
 
-    // UPDATE - Actualizar una publicación.
     suspend fun actualizar(publicacion: Publicacion): Publicacion =
-        api.actualizarPublicacion(publicacion.id, publicacion)
+        publicaciones.actualizar(
+            publicacion.id,
+            PublicacionEntrada(publicacion.titulo, publicacion.cuerpo)
+        )
 
-    // DELETE - Eliminar una publicación.
-    suspend fun eliminar(id: Int) {
-        val respuesta = api.eliminarPublicacion(id)
-
-        if (!respuesta.isSuccessful) {
-            throw HttpException(respuesta)
-        }
-    }
+    suspend fun eliminar(id: Int) =
+        publicaciones.eliminar(id)
 }

@@ -23,7 +23,7 @@ android {
 
         buildConfigField("String", "PACIENTES_URL", "\"\"")
         buildConfigField("String", "CITAS_URL", "\"\"")
-    }
+        buildConfigField("String", "VITAIROS_API_URL", "\"http://127.0.0.1:8080/\"")}
 
     buildTypes {
         release {
