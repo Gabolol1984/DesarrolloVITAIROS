@@ -1,13 +1,11 @@
 package cl.vitairos.data.repository
 
-import cl.vitairos.data.remote.ApiService
+import cl.vitairos.data.remote.UsuariosApi
 import cl.vitairos.model.UsersResponse
 
 class UsuarioRepository(
-    private val apiService: ApiService
+    private val apiService: UsuariosApi
 ) {
-
-    suspend fun obtenerUsuarios(): UsersResponse {
-        return apiService.obtenerUsuarios()
-    }
+    suspend fun obtenerUsuarios(): UsersResponse =
+        apiService.obtenerUsuarios()
 }
