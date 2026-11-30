@@ -1,0 +1,19 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=VITAIROS Academica Demo, O=Proyecto DSY1105, C=CL
+Signer #1 certificate SHA-256 digest: 2d8367d0946765bf93f8febed404605a9a423385c0fcf0f38e5969f4dfa0a701
+Signer #1 certificate SHA-1 digest: b704aade5a6ff708caed40b1d32bc4a315f9a5a7
+Signer #1 certificate MD5 digest: bf53256c38bab2ac74ddb11bea1d9505
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: b31813be46739694deb3eb941ec02a4578a0269a0b5a6267269d575dd075aa15
+Signer #1 public key SHA-1 digest: 42bc5cc61c03fd72452b09f8e337806aec2a7662
+Signer #1 public key MD5 digest: efee46bd5950d33eed76c18e8a9fa869
+
+SHA-256 del APK: f8bd8042e24775cbce196861de7041ca6a9d6f3a74ff9f719da1f82889e1a40e

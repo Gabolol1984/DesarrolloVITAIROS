@@ -1,0 +1,18 @@
+14 pruebas JUnit superadas.
+cl.vitairos.AgendaYAccesoTest · reservaExigeFechaFuturaBloqueCompletoYDisponibilidad
+cl.vitairos.AgendaYAccesoTest · validaCredencialesDePacienteYReiniciaEstado
+cl.vitairos.AgendaYAccesoTest · detectaFormatoDiaDuracionOrdenYSuperposicion
+cl.vitairos.AgendaYAccesoTest · accesoEspecialistaAceptaSoloCredencialesDeDemostracion
+cl.vitairos.PublicacionesTest · creaEditaYEliminaUsandoLaRespuestaDelServidor
+cl.vitairos.PublicacionesTest · camposVaciosOLargosNoEnvíanDatos
+cl.vitairos.PublicacionesTest · guardaUnaSolaVezSiHayUnaPeticionPendiente
+cl.vitairos.PublicacionesTest · errorDeRedPermiteReintentarYEliminarConErrorConservaLista
+cl.vitairos.PublicacionesTest · cancelarEdicionYErrorDeRespuestaConservaEstadoRecuperable
+cl.vitairos.PublicacionesTest · cargaMuestraListaYConsultaDetalle
+cl.vitairos.RegistroEmocionalTest · creaEditaSinCambiarLaFechaYElimina
+cl.vitairos.RegistroEmocionalTest · permiteReintentarYConservaLosRegistrosSiFallaUnaOperacion
+cl.vitairos.RegistroEmocionalTest · exigeEmocionIntensidadValidaYNotaDeHasta500Caracteres
+com.example.desarrollovitairos.ExampleUnitTest · addition_isCorrect
+
+Validación del esquema SQLite en el computador: consulta, actualización y eliminación filtradas por cuenta y restricción de intensidad.
+La instalación y el recorrido visual completo quedan pendientes de comprobar en Android. El ensamblado release se verificó sin lint en este entorno.
