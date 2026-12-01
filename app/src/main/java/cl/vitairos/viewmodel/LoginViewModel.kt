@@ -1,6 +1,5 @@
 package cl.vitairos.viewmodel
 
-import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import cl.vitairos.model.LoginErrores
 import cl.vitairos.model.LoginUiState
@@ -19,6 +18,7 @@ class LoginViewModel : ViewModel() {
     // Credenciales de prueba
     private val correoCorrecto = "admin@vitairos.cl"
     private val contrasenaCorrecta = "123456"
+    private val patronCorreo = Regex("""[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+""")
 
     fun cambiarCorreo(correo: String) {
         _estado.update {
@@ -44,7 +44,7 @@ class LoginViewModel : ViewModel() {
 
         val errorCorreo = when {
             correo.isBlank() -> "Ingresa tu correo electrónico"
-            !Patterns.EMAIL_ADDRESS.matcher(correo).matches() -> "Ingresa un correo válido"
+            !patronCorreo.matches(correo) -> "Ingresa un correo válido"
             else -> null
         }
 
@@ -68,7 +68,9 @@ class LoginViewModel : ViewModel() {
 
         if (!accesoCorrecto) {
             _estado.update {
-                it.copy(errores = LoginErrores(general = "Correo o contraseña incorrectos"))
+                it.copy(
+                    errores = LoginErrores(general = "Correo o contraseña incorrectos")
+                )
             }
             return false
         }
